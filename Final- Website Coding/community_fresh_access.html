@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Community Fresh Access — Bed-Stuy & Brownsville</title>
+  <style>
+    :root{
+      --green:#54a24b; --mustard:#ffc857; --muted:#6b6b6b; --bg:#fbfbfb;
+      --card:#ffffff; --radius:12px; --maxw:1100px;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111;line-height:1.55}
+    .container{max-width:var(--maxw);margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--green),#3b8e3a);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;
+      box-shadow:0 6px 18px rgba(20,50,20,0.12);
+    }
+    h1{margin:0;font-size:20px}
+    nav{display:flex;gap:10px;align-items:center}
+    .hero{margin-top:22px;display:flex;gap:20px;align-items:center}
+    .hero-card{background:var(--card);padding:20px;border-radius:16px;flex:1;box-shadow:0 8px 30px rgba(30,50,30,0.06)}
+    .hero-cta{display:flex;gap:12px;margin-top:14px}
+    .btn{background:var(--green);color:#fff;padding:10px 16px;border-radius:10px;border:none;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .feature{background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:12px;padding:12px;box-shadow:0 6px 14px rgba(20,50,20,0.04)}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:20px;align-items:start}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(20,50,20,0.04)}
+    .pickup-list{list-style:none;padding:0;margin:0}
+    .pickup-item{padding:12px;border-radius:10px;border:1px dashed #eee;margin-bottom:12px;background:#fff}
+    .week-box{display:flex;flex-direction:column;gap:8px}
+    .recipes{margin-top:10px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fbfff8,#fff)}
+    footer{margin-top:30px;text-align:center;color:var(--muted);padding:20px 10px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type="text"], input[type="email"], select, textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e6;background:#fff
+    }
+    .story{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .avatar{width:56px;height:56px;border-radius:10px;background:#f0f0f0;display:inline-flex;align-items:center;justify-content:center;color:#666;font-weight:700}
+    .badge{display:inline-block;padding:6px 8px;background:var(--mustard);border-radius:10px;color:#111;font-weight:700}
+    .section-title{font-size:18px;margin-bottom:10px}
+    .how-step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+    .how-step .num{width:44px;height:44px;border-radius:10px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .recipe{margin-bottom:12px}
+    .recipe h4{margin:6px 0}
+    .ingredient-list{margin:6px 0 12px 18px}
+    .method{margin:6px 0 12px 18px}
+    pre{white-space:pre-wrap;background:#fafafa;border-left:4px solid #eee;padding:10px;border-radius:8px}
+    @media (max-width:900px){
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>CF</div>
+        <div>
+          <h1 id="site-title">Community Fresh Access</h1>
+          <div id="site-sub" style="font-size:13px;color:var(--muted)">Fresh, affordable groceries for Bed-Stuy & Brownsville</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav>
+          <a href="#how" style="text-decoration:none;color:var(--muted)">How it works</a>
+          <a href="#box" style="text-decoration:none;color:var(--muted)">Weekly Box</a>
+          <a href="#pickup" style="text-decoration:none;color:var(--muted)">Pickup</a>
+          <a href="#stories" style="text-decoration:none;color:var(--muted)">Voices</a>
+        </nav>
+        <div style="width:8px"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h2 id="hero-h">Fresh, Affordable Groceries. Right in Your Neighborhood.</h2>
+        <p id="hero-p">Weekly Fresh Boxes, nearby pickup points, and trusted local partnerships — built with and for Bed-Stuy & Brownsville families.</p>
+        <div class="hero-cta">
+          <button class="btn" onclick="scrollToId('how')">How It Works</button>
+          <button class="btn secondary" onclick="scrollToId('pickup')">Find Pickup Point</button>
+        </div>
+
+        <div class="features" aria-hidden>
+          <div class="feature"><strong>Convenient pickup</strong><div style="color:var(--muted);font-size:13px">Choose a location near you</div></div>
+          <div class="feature"><strong>Affordable boxes</strong><div style="color:var(--muted);font-size:13px">Sliding scale + SNAP/EBT accepted</div></div>
+          <div class="feature"><strong>Community run</strong><div style="color:var(--muted);font-size:13px">Local partners you trust</div></div>
+        </div>
+      </div>
+
+      <div style="width:420px">
+        <div class="card" id="signup">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Next Pickup</div>
+              <div style="font-weight:700">Saturday • 10:00 AM — 1:00 PM</div>
+            </div>
+            <div class="badge" id="slot-badge">Limited slots</div>
+          </div>
+          <div style="margin-top:12px">
+            <label for="email">Get weekly updates</label>
+            <input id="email" type="email" placeholder="your@email.com" />
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn" onclick="subscribe()">Subscribe</button>
+              <button class="btn secondary" onclick="scrollToId('contact')">Contact</button>
+            </div>
+          </div>
+          <hr style="margin:14px 0;border:none;border-top:1px solid #f1f1f1" />
+          <div style="font-size:13px;color:var(--muted)"><strong>Community Events</strong></div>
+          <div style="margin-top:8px;color:var(--muted);font-size:13px">Cooking workshop • Wed 5–7pm • PS 123</div>
+        </div>
+        <div style="height:14px"></div>
+        <div class="card" style="text-align:center;font-size:13px;color:var(--muted)">
+          <div style="font-weight:700">Volunteer</div>
+          <div style="margin-top:8px">Help with sorting, packing, or outreach</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="how" class="card" style="margin-top:20px">
+      <h3 class="section-title">How it works</h3>
+      <p style="color:var(--muted)">Community Fresh Access is designed to be reliable, low-cost, and built around neighborhood routines. Below is a detailed explanation of how the program operates each week — from sourcing to pickup — so families know exactly what to expect.</p>
+
+      <div class="how-step">
+        <div class="num">1</div>
+        <div>
+          <strong>Source & Curate</strong>
+          <p style="color:var(--muted)">We work with nearby farms, urban growers, and vetted wholesalers to source seasonal produce and pantry staples. Quality checks are performed at the partner hub daily: visual inspection, temperature checks for cold items, and portioning to reduce waste.</p>
+          <p><em>Why this matters:</em> Local sourcing shortens the supply chain so produce remains fresher and prices stay lower.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="num">2</div>
+        <div>
+          <strong>Assemble Boxes</strong>
+          <p style="color:var(--muted)">Each week our team creates tiered box options (Small, Family, Vegetarian) based on availability. Boxes include measured portions to match family size and to minimize waste. We also include a simple recipe card and storage tips.</p>
+          <p><em>Example boxes:</em> Small Box (2–3 people), Family Box (4–5 people), Veg Box (plant-forward options).</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="num">3</div>
+        <div>
+          <strong>Communicate & Reserve</strong>
+          <p style="color:var(--muted)">On Thursday we publish the exact box contents and pickup locations. Families can reserve a box via phone, SMS, or a simple web form. We hold a limited number of walk-up boxes for last-minute needs.</p>
+          <p><em>Accessibility:</em> Reservations can be made by calling the community line (no app required). Pickup confirmations are sent by SMS and printed notices are posted at partner sites.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="num">4</div>
+        <div>
+          <strong>Pickup & Support</strong>
+          <p style="color:var(--muted)">Pickups are hosted at schools, churches, and community centers during family-friendly hours. Volunteers help carry bags and answer recipe questions. SNAP/EBT and sliding-scale payments are accepted at most sites.</p>
+          <p><em>Safety & dignity:</em> Pickup lines are organized to respect privacy and to preserve dignity — staff are trained in customer care and food safety.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="num">5</div>
+        <div>
+          <strong>Feedback Loop</strong>
+          <p style="color:var(--muted)">After pickup, families are invited to share quick feedback via a one-question SMS poll or at-the-site survey. We use that data to adjust contents, times, and communication each week.</p>
+          <p><em>Continuous improvement:</em> Small changes each week keep the program responsive to real needs.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <strong>Additional supports</strong>
+        <ul style="color:var(--muted)">
+          <li>Nutrition tip of the week (card included)</li>
+          <li>Short cooking demo at rotating pickup locations</li>
+          <li>Local job opportunities in packing and outreach</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div id="box" class="card">
+          <h3 class="section-title">This Week's Fresh Boxes</h3>
+
+          <div class="week-box">
+            <div style="display:flex;gap:12px;align-items:center">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect rx='12' width='96' height='96' fill='%23f6fff4'/><circle cx='48' cy='36' r='18' fill='%2354a24b'/></svg>" alt="" style="width:96px;height:96px;border-radius:10px"/>
+              <div>
+                <div style="font-weight:700">Small Box — $8 (sliding scale available)</div>
+                <div style="color:var(--muted);font-size:13px">Apples, bok choy, potatoes, carrots, rice, eggs</div>
+              </div>
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div style="display:flex;gap:12px;align-items:center">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect rx='12' width='96' height='96' fill='%23fff8e6'/><circle cx='48' cy='36' r='18' fill='%23ffc857'/></svg>" alt="" style="width:96px;height:96px;border-radius:10px"/>
+              <div>
+                <div style="font-weight:700">Family Box — $18</div>
+                <div style="color:var(--muted);font-size:13px">Double portions: apples, bok choy, potatoes, carrots, rice, eggs, chicken thighs</div>
+              </div>
+            </div>
+
+            <div style="height:10px"></div>
+
+            <div style="display:flex;gap:12px;align-items:center">
+              <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect rx='12' width='96' height='96' fill='%23f0f8ff'/><circle cx='48' cy='36' r='18' fill='%233b9bd8'/></svg>" alt="" style="width:96px;height:96px;border-radius:10px"/>
+              <div>
+                <div style="font-weight:700">Veg Box — $10 (plant-forward)</div>
+                <div style="color:var(--muted);font-size:13px">Assorted greens, bok choy, carrots, potatoes, onions, rice</div>
+              </div>
+            </div>
+
+            <div class="recipes">
+              <h4>Featured Recipes (complete methods)</h4>
+
+              <div class="recipe">
+                <h4>1. Stir-Fried Bok Choy with Garlic (serves 4)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>1 lb bok choy, washed and trimmed</li>
+                    <li>3 cloves garlic, thinly sliced</li>
+                    <li>2 tbsp vegetable oil</li>
+                    <li>1 tsp soy sauce</li>
+                    <li>¼ tsp sugar</li>
+                    <li>Salt to taste</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Heat a large pan over medium-high heat and add oil.</li>
+                    <li>Add sliced garlic and stir for 20 seconds until fragrant (do not burn).</li>
+                    <li>Add bok choy and toss. Add 2–4 tablespoons water and cover for 1–2 minutes to wilt the leaves.</li>
+                    <li>Uncover, add soy sauce and sugar, toss quickly, and cook another 30–60 seconds until stems are tender-crisp.</li>
+                    <li>Season with salt, serve hot with rice.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="recipe">
+                <h4>2. One-Pot Rice & Veg with Fried Egg (serves 3–4)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>1 cup rice (uncooked)</li>
+                    <li>2 cups water</li>
+                    <li>1 carrot, diced</li>
+                    <li>1 small potato, diced</li>
+                    <li>1 small onion, chopped</li>
+                    <li>2 eggs</li>
+                    <li>2 tbsp oil, salt & pepper</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Rinse rice. In a pot, add rice and 2 cups water, bring to a boil.</li>
+                    <li>Add diced carrot, potato, and onion to the pot. Stir once, reduce to a low simmer, cover, and cook 15–18 minutes until rice is tender.</li>
+                    <li>When rice is done, heat a small pan with oil and fry eggs sunny-side up.</li>
+                    <li>Serve rice and veggies in bowls topped with a fried egg. Season with soy sauce or hot sauce if available.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="recipe">
+                <h4>3. Honey-Roasted Root Vegetables (oven, serves 6)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>3 potatoes, cut into 1" cubes</li>
+                    <li>3 carrots, cut into 1" pieces</li>
+                    <li>2 tbsp oil</li>
+                    <li>2 tbsp honey (or brown sugar)</li>
+                    <li>Salt, pepper, optional herbs</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Preheat oven to 425°F (220°C). Toss potatoes and carrots with oil, honey, salt and pepper.</li>
+                    <li>Spread on a baking sheet in a single layer. Roast 25–30 minutes until golden, stirring once.</li>
+                    <li>Sprinkle with herbs (if available) and serve as a hearty side.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="recipe">
+                <h4>4. Quick Chicken & Veg Stir (pan, serves 4)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>4 chicken thighs, boneless or bone-in, sliced</li>
+                    <li>2 cups mixed vegetables (carrot, bok choy stems, onion)</li>
+                    <li>2 tbsp oil, 2 tbsp soy sauce, 1 tbsp vinegar or lemon</li>
+                    <li>Salt & pepper</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Season chicken with salt and pepper. Heat oil in a pan over medium-high heat.</li>
+                    <li>Brown chicken 4–5 minutes per side until cooked through. Remove and set aside.</li>
+                    <li>Sauté vegetables 3–4 minutes until tender; return chicken to pan, add soy sauce and vinegar, toss to coat.</li>
+                    <li>Serve with rice.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="recipe">
+                <h4>5. Simple Apple Compote (no-cook option, serves 4)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>3 apples, peeled and diced</li>
+                    <li>1 tbsp sugar or honey</li>
+                    <li>1 tsp cinnamon (optional)</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Combine apples, sugar, and cinnamon in a microwave-safe bowl; microwave 3–5 minutes until soft. Alternatively, simmer on stove with a splash of water until tender.</li>
+                    <li>Serve warm over rice or yogurt, or cool for a snack.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="recipe">
+                <h4>6. One-Pan Baked Chicken with Potatoes (serves 4)</h4>
+                <div class="ingredient-list"><strong>Ingredients:</strong>
+                  <ul>
+                    <li>4 chicken thighs</li>
+                    <li>3 potatoes, cut into wedges</li>
+                    <li>2 tbsp oil, 1 tsp paprika, salt & pepper</li>
+                  </ul>
+                </div>
+                <div class="method"><strong>Method:</strong>
+                  <ol>
+                    <li>Preheat oven to 400°F (200°C). Toss potatoes with oil, paprika, salt and pepper and place in a baking dish.</li>
+                    <li>Place chicken thighs on top, drizzle with a little oil, and roast 35–40 minutes until chicken is cooked and potatoes are tender.</li>
+                    <li>Serve with a side salad or steamed greens.</li>
+                  </ol>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div id="stories" class="card" style="margin-top:14px">
+          <h3 class="section-title">Community Voices</h3>
+
+          <!-- 12 community snippets -->
+          <div class="story">
+            <div class="avatar">M</div>
+            <div>
+              <div style="font-weight:700">Maria G., 35 — Brownsville</div>
+              <div style="color:var(--muted)">"The pop-up market let me cook a proper meal for my children that week. It made everything feel possible."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">A</div>
+            <div>
+              <div style="font-weight:700">Angela L., 37 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"Having bok choy and tofu close by saves me a long trip each week. It means my family eats what we love."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">T</div>
+            <div>
+              <div style="font-weight:700">Tasha W., 29 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"I work late; pickups that stay open until evening help me keep my routine and feed my son healthy food."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">D</div>
+            <div>
+              <div style="font-weight:700">Denise C., 41 — Brownsville</div>
+              <div style="color:var(--muted)">"When the school hosted a market, my kids helped choose the vegetables. It felt like a community celebration."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">J</div>
+            <div>
+              <div style="font-weight:700">Jasmine B., 32 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"Coupons and deals at the co-op once gave me breathing room — that's what affordability looks like."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">K</div>
+            <div>
+              <div style="font-weight:700">Keisha B., 38 — Brownsville</div>
+              <div style="color:var(--muted)">"Delivery to my building would be a game-changer. Carrying bags up stairs is exhausting."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">Al</div>
+            <div>
+              <div style="font-weight:700">Alicia R., 30 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"Small stands with friendly owners make me feel seen — and my kids like the free banana."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">B</div>
+            <div>
+              <div style="font-weight:700">Brianna T., 27 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"Clear pricing and easy checkout are what I trust. That and recommendations from other parents."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">L</div>
+            <div>
+              <div style="font-weight:700">Latoya G., 40 — Brownsville</div>
+              <div style="color:var(--muted)">"Affordable bulk options and reliable pickup times help me manage a busy schedule."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">S</div>
+            <div>
+              <div style="font-weight:700">Sandra M., 44 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"I trust farmers and churches—their presence over time earns credibility."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">R</div>
+            <div>
+              <div style="font-weight:700">Rosa P., 33 — Brownsville</div>
+              <div style="color:var(--muted)">"Simple recipe cards help a lot; I don't always have time to plan meals."</div>
+            </div>
+          </div>
+
+          <div class="story">
+            <div class="avatar">E</div>
+            <div>
+              <div style="font-weight:700">Evelyn H., 50 — Bed-Stuy</div>
+              <div style="color:var(--muted)">"When a neighbor recommended the pickup site, I felt confident trying it. Word-of-mouth matters."</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <aside>
+        <div id="pickup" class="card">
+          <h3 class="section-title">Pickup Locations</h3>
+          <ul class="pickup-list">
+            <li class="pickup-item">
+              <div style="font-weight:700">PS 123 — School Yard</div>
+              <div style="font-size:13px;color:var(--muted)">Saturday 10:00 AM – 1:00 PM • SNAP/EBT accepted • Volunteer help available</div>
+            </li>
+            <li class="pickup-item">
+              <div style="font-weight:700">St. Mark’s Church</div>
+              <div style="font-size:13px;color:var(--muted)">Wednesday 4:00 PM – 6:00 PM • Sliding scale • Evening pickup option</div>
+            </li>
+            <li class="pickup-item">
+              <div style="font-weight:700">Mother Hale Community Center</div>
+              <div style="font-size:13px;color:var(--muted)">Thursday 5:00 PM – 7:00 PM • Nutrition workshop after pickup</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>Why trust us?</h4>
+          <p style="color:var(--muted);font-size:14px">We partner with local schools, churches, and community groups. Pickup sites are run with neighborhood volunteers and follow food safety guidelines.</p>
+        </div>
+
+        <div id="contact" class="card" style="margin-top:12px">
+          <h4>Contact</h4>
+          <form onsubmit="event.preventDefault();alert('Thanks! Your form has been submitted, we will contact with with in 3 hours')">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name"/>
+            <label for="phone">Phone</label>
+            <input id="phone" type="text" placeholder="Phone or contact"/>
+            <label for="msg">How can we help?</label>
+            <textarea id="msg" rows="3" placeholder="Tell us..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" type="submit">Submit</button>
+              <button class="btn secondary" type="button" onclick="volunteer()">Volunteer</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div style="font-weight:700">Community Fresh Access</div>
+      <div style="margin-top:6px">Built with local partners • Bed-Stuy & Brownsville</div>
+      <div style="margin-top:8px;font-size:13px;color:var(--muted)">© Community Fresh Access • All rights reserved</div>
+    </footer>
+  </div>
+
+  <script>
+    function scrollToId(id){
+      const el=document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function subscribe(){
+      const email=document.getElementById('email').value;
+      if(!email) return alert('Please enter email');
+      alert('Subscribed — demo. You will receive weekly updates.');
+    }
+    function volunteer(){
+      alert('Thanks — we will reach out about volunteering (demo).');
+    }
+  </script>
+</body>
+</html>
